@@ -19,8 +19,19 @@ public class Time{
  
 
     public String info(){
-        hour 
-        return "";
+        String hrString = Integer.toString(hour);
+        String minString = Integer.toString(minute);
+        String secString = Integer.toString(seconds);
+        if (hour < 10) {
+            hrString = "0" + hrString;
+        } 
+        if (minute < 10) {
+            minString = "0" + minString;
+        } 
+        if (seconds < 10) {
+            secString = "0" + secString;
+        }
+        return hrString + ":" + minString + ":" + secString;
     }
 
 
@@ -43,7 +54,7 @@ public class Time{
     public void add(Time time2){
        this.hour += time2.hour;
        this.minute += time2.minute;
-       this.seconds += time2.minute;
+       this.seconds += time2.seconds;
         if (seconds >= 60) {
             seconds -= 60;
             minute++;
